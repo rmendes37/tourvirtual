@@ -1,95 +1,77 @@
-/**
- * ESTRUTURA DE DADOS DO TOUR VIRTUAL - IFF CAMPUS CENTRO
- * 
- * INSTRUÇÕES PARA ADICIONAR NOVOS VÍDEOS:
- * Substitua null pela URL completa do YouTube entre aspas.
- * Exemplo: youtubeUrl: "https://youtu.be"
- */
-
 const tourData = [
     {
         categoria: "Visão Geral",
         titulo: "Visão do Alto",
-        youtubeUrl: null
+        videoId: null
     },
     {
         categoria: "Bloco A",
         titulo: "Bloco A",
         subitens: [
-            { titulo: "Corredor do andar térreo", youtubeUrl: null },
-            { titulo: "Rampa de acesso ao 1º e 2º andar", youtubeUrl: null }
+            { titulo: "Corredor do andar térreo", videoId: null },
+            { titulo: "Rampa de acesso ao 1º e 2º andar", videoId: null }
         ]
     },
     {
         categoria: "Bloco B",
         titulo: "Bloco B",
         subitens: [
-            { titulo: "Corredor do curso de Eletrotécnica", youtubeUrl: "https://youtu.be" },
-            { titulo: "Curso de Eletrônica", youtubeUrl: null },
-            { titulo: "Corredor do curso de Mecânica", youtubeUrl: "https://youtu.be" },
-            { titulo: "Corredor externo grande", youtubeUrl: "https://youtu.be" }
+            { titulo: "Corredor do curso de Eletrotécnica", videoId: "RmeomiHndfg" },
+            { titulo: "Curso de Eletrônica", videoId: null },
+            { titulo: "Corredor do curso de Mecânica", videoId: "PwaFo60sBkM" },
+            { titulo: "Corredor externo grande", videoId: "bF4B_52yUQs" }
         ]
     },
     {
         categoria: "Bloco C",
         titulo: "Bloco C",
         subitens: [
-            { titulo: "Ginásio", youtubeUrl: "https://youtu.be" }
+            { titulo: "Ginásio", videoId: "JV4IO62q92M" }
         ]
     },
     {
         categoria: "Bloco D",
         titulo: "Bloco D",
-        youtubeUrl: null
+        videoId: null
     },
     {
         categoria: "Bloco E",
         titulo: "Bloco E",
         subitens: [
-            { titulo: "Biblioteca antiga", youtubeUrl: null }
+            { titulo: "Biblioteca antiga", videoId: null }
         ]
     },
     {
         categoria: "Bloco F",
         titulo: "Bloco F",
-        youtubeUrl: null
+        videoId: null
     },
     {
         categoria: "Bloco G",
         titulo: "Bloco G",
         subitens: [
-            { titulo: "Biblioteca Nova", youtubeUrl: null },
-            { titulo: "7º Andar - Arquitetura", youtubeUrl: null },
-            { titulo: "Refeitório", youtubeUrl: "https://youtu.be/yW14O1iKjpk" }
+            { titulo: "Biblioteca Nova", videoId: null },
+            { titulo: "7º Andar - Arquitetura", videoId: null },
+            { titulo: "Refeitório", videoId: "yW14O1iKjpk" }
         ]
     },
     {
         categoria: "Áreas Externas",
         titulo: "Estacionamento",
-        youtubeUrl: null
+        videoId: null
     },
     {
         categoria: "Áreas Externas",
         titulo: "Pátio Interno",
-        youtubeUrl: null
+        videoId: null
     },
     {
         categoria: "Áreas Externas",
         titulo: "Quadras",
-        youtubeUrl: null
+        videoId: null
     }
 ];
 
-// Extrai apenas o código de 11 caracteres do vídeo do YouTube
-function extractVideoId(url) {
-    if (!url) return null;
-    const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
-    const match = url.match(regExp);
-    return match ? match[1] : null;
-}
-
-
-// Elementos da interface
 const menuList = document.getElementById("menu-list");
 const youtubePlayer = document.getElementById("youtube-player");
 const videoWrapper = document.getElementById("video-wrapper");
@@ -101,12 +83,10 @@ const sidebar = document.getElementById("sidebar");
 const toggleMenuBtn = document.getElementById("toggle-menu");
 const closeMenuBtn = document.getElementById("close-menu");
 
-// Eventos de abrir/fechar barra lateral
 toggleMenuBtn.addEventListener("click", () => sidebar.classList.remove("closed"));
 closeMenuBtn.addEventListener("click", () => sidebar.classList.add("closed"));
 
-// Carrega o ambiente selecionado
-function loadLocation(categoria, titulo, youtubeUrl, buttonElement) {
+function loadLocation(categoria, titulo, videoId, buttonElement) {
     currentCategoryEl.textContent = categoria;
     currentTitleEl.textContent = titulo;
 
@@ -118,12 +98,10 @@ function loadLocation(categoria, titulo, youtubeUrl, buttonElement) {
         buttonElement.classList.add("active");
     }
 
-    const videoId = extractVideoId(youtubeUrl);
-
     if (videoId) {
         placeholderScreen.classList.add("hidden");
         videoWrapper.classList.remove("hidden");
-        youtubePlayer.src = "https://youtube.com" + videoId + "?autoplay=1&rel=0&modestbranding=1";
+        youtubePlayer.src = ["https://youtube.com", videoId, "?autoplay=1&rel=0"].join("");
     } else {
         youtubePlayer.src = "";
         videoWrapper.classList.add("hidden");
@@ -136,7 +114,6 @@ function loadLocation(categoria, titulo, youtubeUrl, buttonElement) {
     }
 }
 
-// Gera a árvore de navegação
 function buildMenu() {
     let firstVideoLoaded = false;
 
@@ -164,26 +141,25 @@ function buildMenu() {
                 const subBtn = document.createElement("button");
                 subBtn.className = "submenu-btn";
 
-                const hasVideo = Boolean(extractVideoId(sub.youtubeUrl));
-                const statusDot = hasVideo 
+                const statusDot = sub.videoId 
                     ? '<span class="dot-ready" title="Vídeo disponível"></span>' 
                     : '<span class="dot-pending" title="Em breve"></span>';
 
                 subBtn.innerHTML = '<span>' + sub.titulo + '</span> ' + statusDot;
 
                 subBtn.addEventListener("click", () => {
-                    loadLocation(item.categoria, sub.titulo, sub.youtubeUrl, subBtn);
+                    loadLocation(item.categoria, sub.titulo, sub.videoId, subBtn);
                 });
 
                 subLi.appendChild(subBtn);
                 subUl.appendChild(subLi);
 
-                if (hasVideo && !firstVideoLoaded) {
+                if (sub.videoId && !firstVideoLoaded) {
                     firstVideoLoaded = true;
                     subUl.classList.add("open");
                     const icon = btn.querySelector("i");
                     icon.classList.replace("fa-chevron-down", "fa-chevron-up");
-                    loadLocation(item.categoria, sub.titulo, sub.youtubeUrl, subBtn);
+                    loadLocation(item.categoria, sub.titulo, sub.videoId, subBtn);
                 }
             });
 
@@ -193,22 +169,21 @@ function buildMenu() {
             const btn = document.createElement("button");
             btn.className = "menu-item-btn";
             
-            const hasVideo = Boolean(extractVideoId(item.youtubeUrl));
-            const statusDot = hasVideo 
+            const statusDot = item.videoId 
                 ? '<span class="dot-ready" title="Vídeo disponível"></span>' 
                 : '<span class="dot-pending" title="Em breve"></span>';
 
             btn.innerHTML = '<span>' + item.titulo + '</span> ' + statusDot;
 
             btn.addEventListener("click", () => {
-                loadLocation(item.categoria, item.titulo, item.youtubeUrl, btn);
+                loadLocation(item.categoria, item.titulo, item.videoId, btn);
             });
 
             li.appendChild(btn);
 
-            if (hasVideo && !firstVideoLoaded) {
+            if (item.videoId && !firstVideoLoaded) {
                 firstVideoLoaded = true;
-                loadLocation(item.categoria, item.titulo, item.youtubeUrl, btn);
+                loadLocation(item.categoria, item.titulo, item.videoId, btn);
             }
         }
 
@@ -216,5 +191,4 @@ function buildMenu() {
     });
 }
 
-// Inicializa a aplicação
 buildMenu();
