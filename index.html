@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Virtual 360° - IFF Campus Centro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+<body>
+
+    <!-- Botão flutuante para abrir o menu -->
+    <button id="toggle-menu" class="menu-btn" title="Abrir Menu de Ambientes">
+        <i class="fas fa-bars"></i> <span>Explorar Campus</span>
+    </button>
+
+    <!-- Barra Lateral de Navegação -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-area">
+                <span class="badge-iff">IFF</span>
+                <div>
+                    <h1>Campus Centro</h1>
+                    <p>Tour Virtual 360°</p>
+                </div>
+            </div>
+            <button id="close-menu" class="close-btn" title="Recolher Menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <nav class="nav-container">
+            <ul id="menu-list" class="menu-list">
+                <!-- Preenchido automaticamente pelo script.js -->
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="legend">
+                <span><i class="dot-ready"></i> Disponível</span>
+                <span><i class="dot-pending"></i> Em breve</span>
+            </div>
+            <p><i class="fas fa-vr-cardboard"></i> Arraste a tela para olhar em 360°.</p>
+        </div>
+    </aside>
+
+    <!-- Área Principal do Visualizador -->
+    <main class="viewer-container">
+        <!-- Identificação do Local Atual -->
+        <header class="location-banner">
+            <span id="current-category" class="category-tag">IFF Campus Centro</span>
+            <h2 id="current-title">Carregando Tour...</h2>
+        </header>
+
+        <!-- Player 360° do YouTube -->
+        <div id="video-wrapper" class="video-wrapper">
+            <iframe 
+                id="youtube-player"
+                src="" 
+                title="Tour Virtual 360 IFF Campus Centro" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- Tela de Aviso para Espaços Ainda Sem Vídeo -->
+        <div id="placeholder-screen" class="placeholder-screen hidden">
+            <div class="placeholder-content">
+                <div class="icon-circle">
+                    <i class="fas fa-video-slash fa-2x"></i>
+                </div>
+                <h3 id="placeholder-title">Ambiente em Gravação</h3>
+                <p>O vídeo panorâmico 360° deste espaço do <strong>IFF Campus Centro</strong> está em fase de produção e será adicionado em breve.</p>
+                <span class="status-badge">Aguardando Publicação</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
