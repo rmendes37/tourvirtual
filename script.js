@@ -101,8 +101,9 @@ function loadLocation(categoria, titulo, videoId, buttonElement) {
     if (videoId) {
         placeholderScreen.classList.add("hidden");
         videoWrapper.classList.remove("hidden");
-        youtubePlayer.src = "https://youtube.com" + videoId + "?autoplay=1&rel=0";
-    } else {
+        youtubePlayer.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+    }
+    else {
         youtubePlayer.src = "";
         videoWrapper.classList.add("hidden");
         placeholderScreen.classList.remove("hidden");
