@@ -44,7 +44,7 @@ const tourData = [
     {
         categoria: "Bloco F",
         titulo: "Bloco F",
-        videoId: null
+        youtubeUrl: null
     },
     {
         categoria: "Bloco G",
@@ -101,7 +101,7 @@ function loadLocation(categoria, titulo, videoId, buttonElement) {
     if (videoId) {
         placeholderScreen.classList.add("hidden");
         videoWrapper.classList.remove("hidden");
-        youtubePlayer.src = ["https://youtube.com", videoId, "?autoplay=1&rel=0"].join("");
+        youtubePlayer.src = "https://youtube.com" + videoId + "?autoplay=1&rel=0";
     } else {
         youtubePlayer.src = "";
         videoWrapper.classList.add("hidden");
