@@ -88,6 +88,7 @@ function extractVideoId(url) {
     return match ? match[1] : null;
 }
 
+
 // Elementos da interface
 const menuList = document.getElementById("menu-list");
 const youtubePlayer = document.getElementById("youtube-player");
