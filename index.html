@@ -30,6 +30,13 @@
         </div>
 
         <nav class="nav-container">
+            <!-- Botão fixo no topo para consultar o Mapa -->
+            <div class="menu-group">
+                <button id="btn-show-map" class="menu-item-btn active">
+                    <span><i class="fas fa-map" style="margin-right: 8px; color: var(--iff-accent);"></i> Mapa do Campus</span>
+                </button>
+            </div>
+
             <ul id="menu-list" class="menu-list">
                 <!-- Preenchido automaticamente pelo script.js -->
             </ul>
@@ -48,12 +55,17 @@
     <main class="viewer-container">
         <!-- Identificação do Local Atual -->
         <header class="location-banner">
-            <span id="current-category" class="category-tag">IFF Campus Centro</span>
-            <h2 id="current-title">Carregando Tour...</h2>
+            <span id="current-category" class="category-tag">Visão Geral</span>
+            <h2 id="current-title">Mapa do Campus Centro</h2>
         </header>
-  
-       <!-- Player 360° do YouTube -->
-        <div id="video-wrapper" class="video-wrapper">
+
+        <!-- Tela do Mapa (visível por padrão ao abrir o site) -->
+        <div id="map-screen" class="map-screen">
+            <img src="img/mapa-campus-centro.jpg" alt="Planta Baixa IFF Campos Campus Centro" class="campus-map-full">
+        </div>
+
+        <!-- Player 360° do YouTube (começa oculto) -->
+        <div id="video-wrapper" class="video-wrapper hidden">
             <iframe 
                 id="youtube-player"
                 src="" 
@@ -65,7 +77,7 @@
             </iframe>
         </div>
 
-        <!-- Tela de Aviso para Espaços Ainda Sem Vídeo -->
+        <!-- Tela de Aviso para Espaços Ainda Sem Vídeo (começa oculta) -->
         <div id="placeholder-screen" class="placeholder-screen hidden">
             <div class="placeholder-content">
                 <div class="icon-circle">
