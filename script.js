@@ -44,7 +44,7 @@ const tourData = [
     {
         categoria: "Bloco F",
         titulo: "Bloco F",
-        youtubeUrl: null
+        videoId: null // Padronizado de youtubeUrl para videoId
     },
     {
         categoria: "Bloco G",
@@ -77,6 +77,8 @@ const youtubePlayer = document.getElementById("youtube-player");
 const videoWrapper = document.getElementById("video-wrapper");
 const placeholderScreen = document.getElementById("placeholder-screen");
 const placeholderTitle = document.getElementById("placeholder-title");
+const mapScreen = document.getElementById("map-screen");
+const btnShowMap = document.getElementById("btn-show-map");
 const currentCategoryEl = document.getElementById("current-category");
 const currentTitleEl = document.getElementById("current-title");
 const sidebar = document.getElementById("sidebar");
@@ -86,9 +88,44 @@ const closeMenuBtn = document.getElementById("close-menu");
 toggleMenuBtn.addEventListener("click", () => sidebar.classList.remove("closed"));
 closeMenuBtn.addEventListener("click", () => sidebar.classList.add("closed"));
 
+// Função para exibir o Mapa do Campus
+function showCampusMap() {
+    currentCategoryEl.textContent = "Visão Geral";
+    currentTitleEl.textContent = "Mapa do Campus Centro";
+
+    // Pausa o vídeo para não continuar tocando áudio ao fundo
+    youtubePlayer.src = "";
+
+    // Alterna visibilidade das telas
+    videoWrapper.classList.add("hidden");
+    placeholderScreen.classList.add("hidden");
+    mapScreen.classList.remove("hidden");
+
+    // Atualiza destaque ativo no menu
+    document.querySelectorAll(".menu-item-btn, .submenu-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+    if (btnShowMap) {
+        btnShowMap.classList.add("active");
+    }
+
+    if (window.innerWidth <= 600) {
+        sidebar.classList.add("closed");
+    }
+}
+
+// Evento de clique no botão "Mapa do Campus"
+if (btnShowMap) {
+    btnShowMap.addEventListener("click", showCampusMap);
+}
+
+// Função para carregar vídeos ou avisos de ambientes
 function loadLocation(categoria, titulo, videoId, buttonElement) {
     currentCategoryEl.textContent = categoria;
     currentTitleEl.textContent = titulo;
+
+    // Esconde o mapa sempre que um ambiente for selecionado
+    mapScreen.classList.add("hidden");
 
     document.querySelectorAll(".menu-item-btn, .submenu-btn").forEach(btn => {
         btn.classList.remove("active");
@@ -102,8 +139,7 @@ function loadLocation(categoria, titulo, videoId, buttonElement) {
         placeholderScreen.classList.add("hidden");
         videoWrapper.classList.remove("hidden");
         youtubePlayer.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
-    }
-    else {
+    } else {
         youtubePlayer.src = "";
         videoWrapper.classList.add("hidden");
         placeholderScreen.classList.remove("hidden");
@@ -116,8 +152,6 @@ function loadLocation(categoria, titulo, videoId, buttonElement) {
 }
 
 function buildMenu() {
-    let firstVideoLoaded = false;
-
     tourData.forEach((item) => {
         const li = document.createElement("li");
         li.className = "menu-group";
@@ -154,14 +188,6 @@ function buildMenu() {
 
                 subLi.appendChild(subBtn);
                 subUl.appendChild(subLi);
-
-                if (sub.videoId && !firstVideoLoaded) {
-                    firstVideoLoaded = true;
-                    subUl.classList.add("open");
-                    const icon = btn.querySelector("i");
-                    icon.classList.replace("fa-chevron-down", "fa-chevron-up");
-                    loadLocation(item.categoria, sub.titulo, sub.videoId, subBtn);
-                }
             });
 
             li.appendChild(btn);
@@ -181,15 +207,12 @@ function buildMenu() {
             });
 
             li.appendChild(btn);
-
-            if (item.videoId && !firstVideoLoaded) {
-                firstVideoLoaded = true;
-                loadLocation(item.categoria, item.titulo, item.videoId, btn);
-            }
         }
 
         menuList.appendChild(li);
     });
 }
 
+// Inicia o menu e garante que o mapa apareça por padrão
 buildMenu();
+showCampusMap();
