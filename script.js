@@ -73,6 +73,15 @@ const tourData = [
         titulo: "Quadras",
         videoId: null
     }
+     {
+        categoria: "Equipe Produção",
+        titulo: "Equipe",
+         subitens: [
+            { titulo: "Equipe Produtora", videoId: "66Eub9XK9cI" }
+            ]
+    }
+
+    
 ];
 
 const menuList = document.getElementById("menu-list");
