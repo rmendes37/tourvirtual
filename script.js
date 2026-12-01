@@ -72,7 +72,7 @@ const tourData = [
         categoria: "Áreas Externas",
         titulo: "Quadras",
         videoId: null
-    }
+    },
      {
         categoria: "Equipe Produção",
         titulo: "Equipe",
