@@ -58,7 +58,9 @@ const tourData = [
     {
         categoria: "Áreas Externas",
         titulo: "Estacionamento",
-        videoId: null
+        subitens: [
+            { titulo: "Estacionamento Principal", videoId: "kvwTPnmsHFE" }
+        ]
     },
     {
         categoria: "Áreas Externas",
