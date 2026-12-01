@@ -26,7 +26,8 @@ const tourData = [
         categoria: "Bloco C",
         titulo: "Bloco C",
         subitens: [
-            { titulo: "Ginásio", videoId: "JV4IO62q92M" }         
+            { titulo: "Ginásio", videoId: "JV4IO62q92M" },
+            { titulo: "Ginásio", videoId: "TFkQdW3_8mI" } 
         ]
     },
     {
