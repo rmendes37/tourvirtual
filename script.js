@@ -2,7 +2,10 @@ const tourData = [
     {
         categoria: "Visão Geral",
         titulo: "Visão do Alto",
-        videoId: null
+        subitens: [
+            { titulo: "Nas alturas 1", videoId: "mSpCEJSUUhU" },
+            { titulo: "Nas alturas 2", videoId: null }
+        ]
     },
     {
         categoria: "Bloco A",
@@ -65,8 +68,10 @@ const tourData = [
     },
     {
         categoria: "Áreas Externas",
-        titulo: "Pátio Interno",
-        videoId: null
+        titulo: "Pátio Interno",  
+       subitens: [
+            { titulo: "Patio Interno", videoId: "meZKtEFMZ7A" }
+        ]
     },
     {
         categoria: "Áreas Externas",
