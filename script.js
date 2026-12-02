@@ -35,8 +35,10 @@ const tourData = [
     },
     {
         categoria: "Bloco D",
-        titulo: "Bloco D",
-        videoId: null
+        titulo: "Bloco D", 
+        subitens: [
+            { titulo: "Auditório Cristina Bastos", videoId: "lVp9ZM6gNzw" }
+        ]
     },
     {
         categoria: "Bloco E",
