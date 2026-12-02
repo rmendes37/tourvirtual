@@ -21,7 +21,6 @@ const tourData = [
         titulo: "Bloco B",
         subitens: [
             { titulo: "Corredor do curso de Eletrotécnica", videoId: "RmeomiHndfg" },
-            { titulo: "Curso de Eletrônica", videoId: null },
             { titulo: "Corredor do curso de Mecânica", videoId: "PwaFo60sBkM" },
             { titulo: "Corredor externo grande", videoId: "bF4B_52yUQs" }
         ]
