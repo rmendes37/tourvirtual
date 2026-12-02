@@ -4,7 +4,8 @@ const tourData = [
         titulo: "Visão do Alto",
         subitens: [
             { titulo: "Nas alturas 1", videoId: "mSpCEJSUUhU" },
-            { titulo: "Nas alturas 2", videoId: null }
+            { titulo: "Nas alturas 2", videoId: "txNYREXvdA4" },
+            { titulo: "Nas alturas 3", videoId: "VsA9OI7wNhY" }
         ]
     },
     {
